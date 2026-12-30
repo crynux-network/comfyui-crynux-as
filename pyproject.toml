@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-crynux"
+version = "0.1.0"
+description = "Submit video generation jobs to Crynux AI Services and collect native ComfyUI video results."
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["requests", "av", "numpy", "Pillow"]
+
+[project.urls]
+Repository = "https://github.com/crynux-network/comfyui-crynux"
+
+[tool.comfy]
+DisplayName = "Crynux AS Video"
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

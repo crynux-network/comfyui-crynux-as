@@ -1,0 +1,329 @@
+{
+  "id": "7542ce6a-e542-533c-ad38-0ede817b1a8b",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CrynuxT2V",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        410,
+        585
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "type": "CRYNUX_LORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tasks",
+          "type": "CRYNUX_TASKS",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "task_ids",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxT2V"
+      },
+      "widgets_values": [
+        "",
+        "A small red sailboat drifts across a turquoise mountain lake in soft morning light. Static camera.",
+        832,
+        480,
+        49,
+        24,
+        20,
+        1889967352,
+        "randomize",
+        "",
+        5.0,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CrynuxCollectResults",
+      "pos": [
+        480,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tasks_1",
+          "type": "CRYNUX_TASKS",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxCollectResults"
+      },
+      "widgets_values": [
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CrynuxI2V",
+      "pos": [
+        960,
+        0
+      ],
+      "size": [
+        410,
+        585
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "lora",
+          "type": "CRYNUX_LORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tasks",
+          "type": "CRYNUX_TASKS",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "task_ids",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxI2V"
+      },
+      "widgets_values": [
+        "",
+        "The sailboat gently turns into the breeze.",
+        832,
+        480,
+        49,
+        24,
+        20,
+        251706893,
+        "randomize",
+        "",
+        -1,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CrynuxCollectResults",
+      "pos": [
+        1440,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tasks_1",
+          "type": "CRYNUX_TASKS",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxCollectResults"
+      },
+      "widgets_values": [
+        5
+      ]
+    },
+    {
+      "id": 5,
+      "type": "SaveVideo",
+      "pos": [
+        1915,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 4
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "Crynux/Video",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "CRYNUX_TASKS"
+    ],
+    [
+      2,
+      2,
+      1,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "CRYNUX_TASKS"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

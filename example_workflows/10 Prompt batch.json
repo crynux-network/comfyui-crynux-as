@@ -1,0 +1,251 @@
+{
+  "id": "7832dc37-1af0-4922-96c9-51bed5813182",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "RegexExtract",
+      "title": "Prompts \u2022 One per line",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        420,
+        395
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "matches",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RegexExtract"
+      },
+      "widgets_values": [
+        "A red sailboat crosses a mountain lake at sunrise. Wide shot.\nA kingfisher dives into the lake. Slow motion, close shot.\nGolden reeds sway along the shore at sunset. Slow camera pan.",
+        "\\S[^\\r\\n]*",
+        "All Matches",
+        false,
+        false,
+        false,
+        1
+      ]
+    },
+    {
+      "id": 1,
+      "type": "CrynuxT2V",
+      "pos": [
+        485,
+        0
+      ],
+      "size": [
+        410,
+        585
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "type": "CRYNUX_LORA",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tasks",
+          "type": "CRYNUX_TASKS",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "task_ids",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxT2V"
+      },
+      "widgets_values": [
+        "",
+        "",
+        832,
+        480,
+        49,
+        24,
+        20,
+        585397911,
+        "randomize",
+        "",
+        5.0,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CrynuxCollectResults",
+      "pos": [
+        965,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tasks_1",
+          "type": "CRYNUX_TASKS",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "position",
+          "type": "INT",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxCollectResults"
+      },
+      "widgets_values": [
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [
+        1440,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 2
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "Crynux/PromptBatch",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "CRYNUX_TASKS"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ],
+    [
+      3,
+      4,
+      1,
+      1,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

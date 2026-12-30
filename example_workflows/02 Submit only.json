@@ -1,0 +1,117 @@
+{
+  "id": "d062066f-85c3-5b7c-8762-514d5d590c5f",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CrynuxT2V",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        410,
+        585
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "type": "CRYNUX_LORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tasks",
+          "type": "CRYNUX_TASKS",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "task_ids",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrynuxT2V"
+      },
+      "widgets_values": [
+        "",
+        "A small red sailboat drifts across a turquoise mountain lake in soft morning light. Static camera.",
+        832,
+        480,
+        49,
+        24,
+        20,
+        241611486,
+        "randomize",
+        "",
+        5.0,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PreviewAny",
+      "pos": [
+        480,
+        0
+      ],
+      "size": [
+        410,
+        345
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      1,
+      2,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
