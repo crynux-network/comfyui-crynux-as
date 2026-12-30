@@ -66,7 +66,7 @@ Search for **Crynux AS** in the ComfyUI node library. Connect the `tasks` output
 Run this command from your ComfyUI folder, then restart ComfyUI.
 
 ```sh
-git clone https://github.com/crynux-network/comfyui-crynux.git custom_nodes/comfyui-crynux
+git clone https://github.com/crynux-network/comfyui-crynux-as.git custom_nodes/comfyui-crynux-as
 ```
 
 ---

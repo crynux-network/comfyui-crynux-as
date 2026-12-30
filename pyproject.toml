@@ -1,5 +1,5 @@
 [project]
-name = "comfyui-crynux"
+name = "comfyui-crynux-as"
 version = "0.1.0"
 description = "Submit video generation jobs to Crynux AI Services and collect native ComfyUI video results."
 license = {file = "LICENSE"}
@@ -7,7 +7,7 @@ requires-python = ">=3.10"
 dependencies = ["requests", "av", "numpy", "Pillow"]
 
 [project.urls]
-Repository = "https://github.com/crynux-network/comfyui-crynux"
+Repository = "https://github.com/crynux-network/comfyui-crynux-as"
 
 [tool.comfy]
 DisplayName = "Crynux AS Video"
