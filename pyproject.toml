@@ -2,11 +2,27 @@
 name = "comfyui-crynux-as"
 version = "0.1.0"
 description = """
-The Crynux AS custom nodes bring Crynux AI Services (AS) into your existing ComfyUI workflows. With Crynux AS, you can generate videos and images and run large language models (LLMs) in the cloud without a local GPU or model downloads.
+◆ AI in your ComfyUI workflows
 
-Crynux AS supports all major open-source models on Hugging Face and commercial models from Google, OpenAI, and Anthropic. You also get access to a wide range of community-created quantized versions, custom variants, and LoRA adapters for open-source models.
+Generate videos and images and run large language models (LLMs) directly in your existing ComfyUI workflows. No local GPU or model downloads required.
 
-Crynux AS makes video generation, image generation, and LLM inference nearly free, even with commercial models. You get enough free Credits to start generating videos and images as soon as you sign up. All you need is an Ethereum-compatible wallet, and it can be empty."""
+◆ Open-source and commercial models
+
+Crynux AS supports all major open-source models on Hugging Face and commercial models from Google, OpenAI, and Anthropic, along with a wide range of community-created quantized versions, custom variants, and LoRA adapters.
+
+◆ Nearly free, even for commercial models
+
+You get enough free Credits to start generating videos and images as soon as you sign up. All you need is an Ethereum-compatible wallet, and it can be empty.
+
+━━ Video generation features ━━
+
+◆ Support for all major generation modes, including T2V, I2V, FLF2V, R2V, and more.
+
+◆ Seamless integration with your favorite ComfyUI nodes.
+
+◆ Generate multiple videos in parallel across the Crynux Network's distributed GPUs.
+
+◆ Mix multiple LoRAs and adjust their individual strengths."""
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = ["requests", "av", "numpy", "Pillow"]
