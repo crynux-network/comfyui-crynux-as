@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-crynux-as"
 version = "0.1.0"
-description = "Submit video generation jobs to Crynux AI Services and collect native ComfyUI video results."
+description = "Generate videos in parallel with Crynux AS, no local GPU required. Turn prompts, images, and audio into video, guide motion with keyframes, and mix LoRAs."
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = ["requests", "av", "numpy", "Pillow"]
@@ -10,7 +10,9 @@ dependencies = ["requests", "av", "numpy", "Pillow"]
 Repository = "https://github.com/crynux-network/comfyui-crynux-as"
 
 [tool.comfy]
-DisplayName = "Crynux AS Video"
+PublisherId = "crynux"
+DisplayName = "Crynux AS"
+Icon = "https://raw.githubusercontent.com/crynux-network/comfyui-crynux-as/main/icon.svg"
 
 [tool.ruff]
 line-length = 105

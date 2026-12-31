@@ -1,0 +1,47 @@
+name: Publish to Comfy Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comfy-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Comfy CLI
+        run: |
+          python3 -m venv "$RUNNER_TEMP/comfy"
+          "$RUNNER_TEMP/comfy/bin/python" -m pip install comfy-cli==1.33.0
+      - name: Check the release archive
+        run: |
+          "$RUNNER_TEMP/comfy/bin/comfy" node pack
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive, = Path(".").glob("*.zip")
+          with ZipFile(archive) as bundle:
+              files = set(bundle.namelist())
+              expected = {"__init__.py", "pyproject.toml", "LICENSE", "README.md", "icon.svg"}
+              expected.update(str(p) for p in Path(".").glob("*.py"))
+              expected.update(str(p) for p in Path("web").glob("*.js"))
+              expected.update(str(p) for p in Path("example_workflows").glob("*.json"))
+              assert files == expected, files ^ expected
+          archive.unlink()
+          PY
+      - name: Publish the version in pyproject.toml
+        env:
+          REGISTRY_ACCESS_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: |
+          test -n "$REGISTRY_ACCESS_TOKEN"
+          "$RUNNER_TEMP/comfy/bin/comfy" node publish --token "$REGISTRY_ACCESS_TOKEN"
